@@ -59,7 +59,7 @@ public class ActivityRepository {
         return result;
     }
 
-    public LiveData<Resource<TourActivity>> getActivityById(String id) {
+    public LiveData<Resource<TourActivity>> getActivityById(long id) {
         MutableLiveData<Resource<TourActivity>> result = new MutableLiveData<>();
         result.setValue(Resource.loading());
 

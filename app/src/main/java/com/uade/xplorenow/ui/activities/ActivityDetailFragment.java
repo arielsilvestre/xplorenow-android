@@ -47,8 +47,8 @@ public class ActivityDetailFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(ActivityViewModel.class);
         ReservationViewModel reservationViewModel = new ViewModelProvider(this).get(ReservationViewModel.class);
 
-        // Recibir el activityId via SafeArgs
-        String activityId = ActivityDetailFragmentArgs.fromBundle(getArguments()).getActivityId();
+        // Recibir el activityId via SafeArgs (long)
+        long activityId = ActivityDetailFragmentArgs.fromBundle(getArguments()).getActivityId();
 
         viewModel.getActivityById(activityId).observe(getViewLifecycleOwner(), result -> {
             switch (result.getStatus()) {
@@ -143,14 +143,14 @@ public class ActivityDetailFragment extends Fragment {
         if (anyVisible) binding.cardExtraInfo.setVisibility(View.VISIBLE);
     }
 
-    private void setupReviewSection(String activityId, ReservationViewModel reservationViewModel) {
+    private void setupReviewSection(long activityId, ReservationViewModel reservationViewModel) {
         // Mostrar card de calificación solo si el usuario tiene una reserva confirmada pasada
         reservationViewModel.getReservationHistory().observe(getViewLifecycleOwner(), historyResult -> {
             if (historyResult.getData() != null) {
                 List<Reservation> history = historyResult.getData();
                 boolean completedThisActivity = false;
                 for (Reservation r : history) {
-                    if (activityId.equals(r.getActivityId())) {
+                    if (activityId == r.getActivityId()) {
                         completedThisActivity = true;
                         break;
                     }

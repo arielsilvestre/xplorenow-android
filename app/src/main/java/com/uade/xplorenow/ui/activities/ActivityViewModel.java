@@ -35,11 +35,11 @@ public class ActivityViewModel extends ViewModel {
         return repository.getActivities(category);
     }
 
-    public LiveData<Resource<TourActivity>> getActivityById(String id) {
+    public LiveData<Resource<TourActivity>> getActivityById(long id) {
         return repository.getActivityById(id);
     }
 
-    public LiveData<Resource<Review>> createReview(String activityId, int stars, String comment) {
+    public LiveData<Resource<Review>> createReview(long activityId, int stars, String comment) {
         return reviewRepository.createReview(activityId, stars, comment);
     }
 }

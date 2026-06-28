@@ -5,9 +5,9 @@ import com.google.gson.annotations.SerializedName;
 public class FavoriteToggleRequest {
 
     @SerializedName("activityId")
-    private final String activityId;
+    private final long activityId;
 
-    public FavoriteToggleRequest(String activityId) {
+    public FavoriteToggleRequest(long activityId) {
         this.activityId = activityId;
     }
 }

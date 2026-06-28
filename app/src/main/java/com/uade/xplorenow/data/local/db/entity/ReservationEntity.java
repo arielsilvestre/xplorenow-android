@@ -1,6 +1,5 @@
 package com.uade.xplorenow.data.local.db.entity;
 
-import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -8,10 +7,9 @@ import androidx.room.PrimaryKey;
 public class ReservationEntity {
 
     @PrimaryKey
-    @NonNull
-    public String id = "";
+    public long id;
 
-    public String activityId;
+    public long activityId;
     public String activityName;
     public String date;
     public int people;

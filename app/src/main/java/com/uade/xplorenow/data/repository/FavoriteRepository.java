@@ -49,7 +49,7 @@ public class FavoriteRepository {
         return result;
     }
 
-    public LiveData<Resource<Void>> toggleFavorite(String activityId) {
+    public LiveData<Resource<Void>> toggleFavorite(long activityId) {
         MutableLiveData<Resource<Void>> result = new MutableLiveData<>();
         result.setValue(Resource.loading());
         apiService.toggleFavorite(new FavoriteToggleRequest(activityId))

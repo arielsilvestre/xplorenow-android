@@ -27,7 +27,7 @@ public class DestinationViewModel extends ViewModel {
         return repository.getDestinations();
     }
 
-    public LiveData<Resource<Destination>> getDestinationById(String id) {
+    public LiveData<Resource<Destination>> getDestinationById(long id) {
         return repository.getDestinationById(id);
     }
 }

@@ -6,7 +6,7 @@ import java.util.List;
 
 public class User {
     @SerializedName("id")
-    private String id;
+    private long id;
 
     @SerializedName("name")
     private String name;
@@ -20,14 +20,14 @@ public class User {
     @SerializedName("preferences")
     private List<String> preferences;
 
-    public User(String id, String name, String email, String role) {
+    public User(long id, String name, String email, String role) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.role = role;
     }
 
-    public String getId() { return id; }
+    public long getId() { return id; }
     public String getName() { return name; }
     public String getEmail() { return email; }
     public String getRole() { return role; }

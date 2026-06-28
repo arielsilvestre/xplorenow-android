@@ -43,8 +43,8 @@ public class ReservationCreateFragment extends Fragment {
 
         viewModel = new ViewModelProvider(this).get(ReservationViewModel.class);
 
-        // Recibir activityId via SafeArgs
-        String activityId = ReservationCreateFragmentArgs.fromBundle(getArguments()).getActivityId();
+        // Recibir activityId via SafeArgs (long)
+        long activityId = ReservationCreateFragmentArgs.fromBundle(getArguments()).getActivityId();
 
         // Cargar nombre de la actividad para mostrarlo readonly
         ActivityViewModel activityViewModel = new ViewModelProvider(this).get(ActivityViewModel.class);
@@ -104,7 +104,7 @@ public class ReservationCreateFragment extends Fragment {
         binding.btnDecrease.setEnabled(peopleCount > 1);
     }
 
-    private void createReservation(String activityId) {
+    private void createReservation(long activityId) {
         viewModel.createReservation(activityId, selectedDate, peopleCount)
                 .observe(getViewLifecycleOwner(), result -> {
                     switch (result.getStatus()) {

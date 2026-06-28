@@ -27,11 +27,11 @@ public class ReservationViewModel extends ViewModel {
         return repository.getMyReservations();
     }
 
-    public LiveData<Resource<Reservation>> createReservation(String activityId, String date, int people) {
+    public LiveData<Resource<Reservation>> createReservation(long activityId, String date, int people) {
         return repository.createReservation(activityId, date, people);
     }
 
-    public LiveData<Resource<Reservation>> cancelReservation(String reservationId) {
+    public LiveData<Resource<Reservation>> cancelReservation(long reservationId) {
         return repository.cancelReservation(reservationId);
     }
 
@@ -39,7 +39,7 @@ public class ReservationViewModel extends ViewModel {
         return repository.getReservationHistory();
     }
 
-    public LiveData<Resource<Reservation>> getReservationById(String id) {
+    public LiveData<Resource<Reservation>> getReservationById(long id) {
         return repository.getReservationById(id);
     }
 }

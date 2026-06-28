@@ -60,7 +60,7 @@ public interface ApiService {
     Call<ApiResponse<List<Destination>>> getDestinations();
 
     @GET("api/v1/destinations/{id}")
-    Call<ApiResponse<Destination>> getDestinationById(@Path("id") String id);
+    Call<ApiResponse<Destination>> getDestinationById(@Path("id") long id);
 
     // --- Activities ---
     @GET("api/v1/activities")
@@ -70,7 +70,7 @@ public interface ApiService {
     Call<ApiResponse<List<TourActivity>>> getActivities();
 
     @GET("api/v1/activities/{id}")
-    Call<ApiResponse<TourActivity>> getActivityById(@Path("id") String id);
+    Call<ApiResponse<TourActivity>> getActivityById(@Path("id") long id);
 
     // --- Reservations (requieren auth — el token se agrega via AuthInterceptor) ---
     @GET("api/v1/reservations/me")
@@ -83,7 +83,7 @@ public interface ApiService {
     Call<ApiResponse<Reservation>> createReservation(@Body CreateReservationRequest request);
 
     @PATCH("api/v1/reservations/{id}/cancel")
-    Call<ApiResponse<Reservation>> cancelReservation(@Path("id") String id);
+    Call<ApiResponse<Reservation>> cancelReservation(@Path("id") long id);
 
     // --- Reviews ---
     @POST("api/v1/reviews")

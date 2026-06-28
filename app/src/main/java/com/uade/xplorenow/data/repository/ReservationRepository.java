@@ -96,7 +96,7 @@ public class ReservationRepository {
         return result;
     }
 
-    public LiveData<Resource<Reservation>> cancelReservation(String reservationId) {
+    public LiveData<Resource<Reservation>> cancelReservation(long reservationId) {
         MutableLiveData<Resource<Reservation>> result = new MutableLiveData<>();
         result.setValue(Resource.loading());
         apiService.cancelReservation(reservationId)
@@ -125,7 +125,7 @@ public class ReservationRepository {
         return result;
     }
 
-    public LiveData<Resource<Reservation>> createReservation(String activityId, String date, int people) {
+    public LiveData<Resource<Reservation>> createReservation(long activityId, String date, int people) {
         MutableLiveData<Resource<Reservation>> result = new MutableLiveData<>();
         result.setValue(Resource.loading());
 
@@ -159,7 +159,7 @@ public class ReservationRepository {
         return result;
     }
 
-    public LiveData<Resource<Reservation>> getReservationById(String id) {
+    public LiveData<Resource<Reservation>> getReservationById(long id) {
         MutableLiveData<Resource<Reservation>> result = new MutableLiveData<>();
         result.setValue(Resource.loading());
         executor.execute(() -> {
@@ -192,7 +192,7 @@ public class ReservationRepository {
     }
 
     private ReservationEntity toEntity(Reservation r) {
-        if (r.getId() == null) return null;
+        if (r.getId() == 0) return null;
         ReservationEntity entity = new ReservationEntity();
         entity.id = r.getId();
         entity.activityId = r.getActivityId();

@@ -5,13 +5,13 @@ import com.google.gson.annotations.SerializedName;
 public class Review {
 
     @SerializedName("id")
-    private String id;
+    private long id;
 
     @SerializedName("activityId")
-    private String activityId;
+    private long activityId;
 
     @SerializedName("userId")
-    private String userId;
+    private long userId;
 
     @SerializedName("stars")
     private int stars;
@@ -19,9 +19,9 @@ public class Review {
     @SerializedName("comment")
     private String comment;
 
-    public String getId() { return id; }
-    public String getActivityId() { return activityId; }
-    public String getUserId() { return userId; }
+    public long getId() { return id; }
+    public long getActivityId() { return activityId; }
+    public long getUserId() { return userId; }
     public int getStars() { return stars; }
     public String getComment() { return comment; }
 }

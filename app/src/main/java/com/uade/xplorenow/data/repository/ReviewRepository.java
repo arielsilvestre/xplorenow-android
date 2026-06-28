@@ -26,7 +26,7 @@ public class ReviewRepository {
         this.apiService = apiService;
     }
 
-    public LiveData<Resource<Review>> createReview(String activityId, int stars, String comment) {
+    public LiveData<Resource<Review>> createReview(long activityId, int stars, String comment) {
         MutableLiveData<Resource<Review>> result = new MutableLiveData<>();
         result.setValue(Resource.loading());
         apiService.createReview(new CreateReviewRequest(activityId, stars, comment))

@@ -9,7 +9,7 @@ import com.google.gson.annotations.SerializedName;
 public class TourActivity {
 
     @SerializedName("id")
-    private String id;
+    private long id;
 
     @SerializedName("name")
     private String name;
@@ -30,10 +30,10 @@ public class TourActivity {
     private String category; // "tour" | "free_tour" | "excursion" | "experience"
 
     @SerializedName("destinationId")
-    private String destinationId;
+    private long destinationId;
 
     @SerializedName("guideId")
-    private String guideId;
+    private long guideId;
 
     @SerializedName("availableSpots")
     private int availableSpots;
@@ -56,15 +56,15 @@ public class TourActivity {
     @SerializedName("departureLng")
     private Double departureLng;
 
-    public String getId() { return id; }
+    public long getId() { return id; }
     public String getName() { return name; }
     public String getDescription() { return description; }
     public double getPrice() { return price; }
     public int getCapacity() { return capacity; }
     public String getImageUrl() { return imageUrl; }
     public String getCategory() { return category; }
-    public String getDestinationId() { return destinationId; }
-    public String getGuideId() { return guideId; }
+    public long getDestinationId() { return destinationId; }
+    public long getGuideId() { return guideId; }
     public int getAvailableSpots() { return availableSpots; }
     public String getDuration() { return duration; }
     public String getMeetingPoint() { return meetingPoint; }

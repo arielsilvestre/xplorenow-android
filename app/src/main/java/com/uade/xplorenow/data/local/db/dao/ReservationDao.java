@@ -19,7 +19,7 @@ public interface ReservationDao {
     List<ReservationEntity> getAll();
 
     @Query("SELECT * FROM reservations WHERE id = :id LIMIT 1")
-    ReservationEntity getById(String id);
+    ReservationEntity getById(long id);
 
     @Query("DELETE FROM reservations")
     void deleteAll();

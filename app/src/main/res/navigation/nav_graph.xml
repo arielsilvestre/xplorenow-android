@@ -84,7 +84,7 @@
         android:name="com.uade.xplorenow.ui.destinations.DestinationDetailFragment"
         android:label="Detalle del destino">
         <argument android:name="destinationId"
-            app:argType="string" />
+            app:argType="long" />
     </fragment>
 
     <fragment android:id="@+id/activityListFragment"
@@ -98,7 +98,7 @@
         android:name="com.uade.xplorenow.ui.activities.ActivityDetailFragment"
         android:label="Detalle de actividad">
         <argument android:name="activityId"
-            app:argType="string" />
+            app:argType="long" />
         <action android:id="@+id/action_activityDetail_to_reservationCreate"
             app:destination="@id/reservationCreateFragment" />
     </fragment>
@@ -120,14 +120,14 @@
         android:name="com.uade.xplorenow.ui.reservations.VoucherFragment"
         android:label="Mi voucher">
         <argument android:name="reservationId"
-            app:argType="string" />
+            app:argType="long" />
     </fragment>
 
     <fragment android:id="@+id/reservationCreateFragment"
         android:name="com.uade.xplorenow.ui.reservations.ReservationCreateFragment"
         android:label="Nueva reserva">
         <argument android:name="activityId"
-            app:argType="string" />
+            app:argType="long" />
     </fragment>
 
     <fragment android:id="@+id/profileFragment"

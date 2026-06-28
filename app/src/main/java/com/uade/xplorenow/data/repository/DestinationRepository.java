@@ -52,7 +52,7 @@ public class DestinationRepository {
         return result;
     }
 
-    public LiveData<Resource<Destination>> getDestinationById(String id) {
+    public LiveData<Resource<Destination>> getDestinationById(long id) {
         MutableLiveData<Resource<Destination>> result = new MutableLiveData<>();
         result.setValue(Resource.loading());
 

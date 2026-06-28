@@ -41,7 +41,8 @@ public class VoucherFragment extends Fragment {
         binding.toolbar.setNavigationOnClickListener(v ->
                 Navigation.findNavController(view).navigateUp());
 
-        String reservationId = VoucherFragmentArgs.fromBundle(getArguments()).getReservationId();
+        // Recibir reservationId via SafeArgs (long)
+        long reservationId = VoucherFragmentArgs.fromBundle(getArguments()).getReservationId();
 
         viewModel.getReservationById(reservationId).observe(getViewLifecycleOwner(), result -> {
             switch (result.getStatus()) {
@@ -63,7 +64,7 @@ public class VoucherFragment extends Fragment {
                         binding.tvVoucherActivity.setText(actName);
                         binding.tvVoucherDate.setText(result.getData().getDate());
                         binding.tvVoucherPeople.setText(result.getData().getPeople() + " persona(s)");
-                        binding.tvVoucherId.setText(result.getData().getId());
+                        binding.tvVoucherId.setText(String.valueOf(result.getData().getId()));
 
                         String status = result.getData().getStatus();
                         binding.chipVoucherStatus.setText(formatStatus(status));
